@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>⚲ 畢業前的回憶</title>
+    <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+    <style>
+        /* 全局設置 */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0 auto;
+            max-width: 800px;
+            padding: 20px;
+            background-color: rgb(211, 212, 204); 
+        }
+        h1, h2, h3 {
+            color: #333;
+        }
+        
+        /* 增加主標題 h1 的下邊距 */
+        .main-title {
+            text-align: center;
+            margin-bottom: 40px; 
+        }
+
+        /* === 頂部固定導航列樣式 (目錄) === */
+        .top-navbar {
+            position: sticky; /* 關鍵：使導航欄固定在視窗頂部 */
+            top: 0;
+            left: 0;
+            width: 100%;
+            /* 調整上邊距以平衡 h1 增加的距離 */
+            margin: -20px auto 40px auto; 
+            padding: 0; 
+            z-index: 100; 
+            background-color: rgba(240, 240, 240, 0.95); 
+            border-bottom: 2px solid #7499f5;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            max-width: 800px; /* 限制導航列寬度與內容區塊一致 */
+        }
+        .navbar-list {
+            list-style: none; 
+            padding: 0;
+            margin: 0;
+            display: flex; 
+            /* 調整為 space-around 讓更多項目分佈更均勻 */
+            justify-content: space-around; 
+        }
+        .navbar-item {
+            flex-grow: 1; 
+            text-align: center;
+        }
+        .navbar-link {
+            display: block; 
+            padding: 15px 10px;
+            font-size: 1.1em;
+            color: #333; 
+            text-decoration: none;
+            font-weight: bold;
+            transition: background-color 0.3s, color 0.3s;
+        }
+        .navbar-link:hover {
+            background-color: #7499f5; 
+            color: white; 
+        }
+        
+        /* === 內容間距統一調整 (關鍵修改) === */
+        
+        /* 1. 定義主要內容區塊的共同樣式 */
+        .content-section {
+            /* 讓每個大區塊(照片/排行榜/同學網站/終點線/關於我們)都從頂部有一致的間距 */
+            margin-top: 50px; 
+            /* 頂部劃線，增加區塊感 */
+            padding-top: 20px; 
+            border-top: 1px solid #ddd;
+        }
+
+        /* 2. 移除 content-header 和 ending-section 中重複的間距設定 */
+        .content-header {
+            margin-top: 0; /* 讓 h3 跟隨父元素 .content-section 的間距 */
+            padding-top: 0; /* 移除 h3 自己的內邊距 */
+            border-top: none; /* 移除 h3 自己的上邊線 */
+            margin-bottom: 20px; /* 增加標題與內容的距離 */
+        }
+
+        /* 確保 ending-section 和 links-section 也有同樣的間距控制 */
+        .ending-section {
+            padding: 50px 20px;
+            background-color: #f4f7f6;
+            text-align: center;
+        }
+        .links-section {
+            padding: 20px;
+            border: 1px solid #ccc;
+            background-color: #ffffff;
+            margin-top: 20px; /* 讓 links-section 緊隨在 h3 之後 */
+            border-radius: 8px;
+        }
+        
+        /* 新增的 about-content 樣式，使其在 content-section 內更整齊 */
+        .about-content {
+            padding: 15px;
+            background-color: #ffffff;
+            border-left: 5px solid #7499f5;
+            border-radius: 4px;
+            line-height: 1.8;
+        }
+        .about-content p {
+            margin-top: 0;
+        }
+
+        /* 其他保持不變 */
+        .ending-title {
+            color: #4a4a4a;
+            font-size: 2.5em;
+            border-bottom: 3px solid #7499f5;
+            display: inline-block;
+            padding-bottom: 10px;
+            margin-bottom: 30px;
+        }
+        .farewell-text {
+            max-width: 600px;
+            margin: 0 auto 30px auto;
+            line-height: 1.8;
+            color: #666;
+            font-style: italic;
+        }
+        .signature {
+            font-weight: bold;
+            color: #007bff;
+        }
+        .to-be-continued {
+            margin-top: 40px;
+            font-size: 1.5em;
+            letter-spacing: 2px;
+            color: #e91e63;
+        }
+        .links-list {
+            list-style-type: none;
+            padding: 0;
+        }
+        .links-list li {
+            margin-bottom: 10px;
+        }
+        .links-list a {
+            color: #007bff;
+            text-decoration: none;
+        }
+        .links-list a:hover {
+            text-decoration: underline;
+        }
+        .social-link-footer {
+            margin-top: 50px;
+            padding: 20px;
+            border-top: 2px dashed #ccc;
+            text-align: center;
+        }
+        .social-link-footer a {
+            font-size: 1.2em;
+            color: #E1306C; 
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        .social-link-footer a:hover {
+            color: #C135A2;
+        }
+        .social-link-footer i {
+            margin-right: 8px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1 class="main-title"> ⚲ 畢業前の回憶</h1>
+    
+    <nav class="top-navbar">
+        <ul class="navbar-list">
+            <li class="navbar-item"><a class="navbar-link" href="#about">關於我們</a></li> 
+            <li class="navbar-item"><a class="navbar-link" href="#memories">照片和影片</a></li>
+            <li class="navbar-item"><a class="navbar-link" href="#ranking">「最X」排行榜</a></li>
+            <li class="navbar-item"><a class="navbar-link" href="#links">同學網站</a></li>
+            <li class="navbar-item"><a class="navbar-link" href="#finale">終點線</a></li>
+        </ul>
+    </nav>
+
+    <div id="about" class="content-section">
+        <h3 class="content-header">關於我們：第七一屆畢聯會</h3>
+        <div class="about-content">
+            <p><strong>我們是沙鹿高工第七一屆畢業典禮籌備委員會的成員。</strong></p>
+            <p>畢聯會的成立，是為了集合一群充滿熱情與創意的夥伴，共同為高三的學長姐們打造一場最難忘的畢業盛典。從主題發想到場地布置，從活動流程到畢業歌製作，我們投入了課餘時間，只為確保每個細節都完美無瑕。</p>
+            <p>這段籌備時光，雖然辛苦但也充滿了歡笑與挑戰。我們從陌生到熟悉，從各自為營到默契十足。這裡記錄的不只是畢典的幕後花絮，更是我們這群人一起揮灑青春汗水、共同成長的證明。</p>
+            <p style="font-style: italic; color: #777;">— 獻給所有一同努力的畢聯會夥伴。</p>
+        </div>
+    </div>
+
+
+    <div id="memories" class="content-section">
+        <h3 class="content-header">喜歡の照片和影片</h3>
+        <p>◇ Picture</p>
+        <p>畢業前最開心的一段時間就是待在畢聯會，跟大家一起籌辦畢業典禮，看著高三的同學們及師長露出開心的笑容，便讓我與畢聯會成員們感到十分欣慰。</p>
+        <img src="https://instagram.ftpe13-1.fna.fbcdn.net/v/t1.15752-9/566474249_25270489755889596_6174921856131375495_n.jpg?_nc_cat=100&ccb=1-7&_nc_sid=0024fc&_nc_ohc=7KTGYq6WkwgQ7kNvwETOeY9&_nc_oc=Adl9MjTJWpHTNigEtglBaMdayWN33_VSZtj6KWM2edxA9C6MY8clIu67US0UrdS4Y1-Ls_wiggFzDVBImj8sx8J7&_nc_zt=23&_nc_ht=instagram.ftpe13-1.fna&oh=03_Q7cD3gGQ0tZgMfH3aspnGN_9TOldpemH1KHbgo3QzOoyiMmpqQ&oe=69187DA7" style="width:50%; max-width: 400px; display: block; margin: 10px 0;">
+        
+        <p>◇ Video</p>
+        <p>「未完待續」這首歌是我們會長自己作詞作曲的歌，講述著高中三年的點點滴滴，在畢業典禮上播放時，真的將我們拉回每個畫面裡。</p>
+        <iframe width="400" height="300" src="https://www.youtube.com/embed/gPsFcjqciu0?list=RDgPsFcjqciu0" title="沙鹿高工第71屆畢業歌創作《未完待續To be Continued》Official Music Video 正式版" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+
+
+    <div id="ranking" class="content-section">
+        <h3 class="content-header">畢聯會「最X」排行榜</h3>
+
+        <div id="plot_late" style="width:100%;max-width:700px; margin-bottom: 40px;"></div>
+        <div id="plot_sleep" style="width:100%;max-width:700px; margin-bottom: 40px;"></div>
+        <div id="plot_slow_eater" style="width:100%;max-width:700px; margin-bottom: 40px;"></div>
+    </div>
+
+
+    <div id="links" class="content-section">
+        <h3 class="content-header">同學の網站 / 作品集</h3>
+        <div class="links-section">
+            <p>這些是同學們精彩的個人作品與網站，歡迎參觀！</p>
+            <ul class="links-list">
+                <li>
+                    <i class="fas fa-link"></i> 
+                    <a href="https://momo20031013-afk.github.io/zhoushen-momo/data.html" target="_blank">
+                        MOMOの周深資訊網
+                    </a>
+                </li>
+                <li>
+                    <i class="fas fa-link"></i> 
+                    <a href="https://a6706976-5455.github.io/the-internet-homework/#about" target="_blank">
+                        阿諺の網路作業介紹頁
+                    </a>
+                </li>
+                <li>
+                    <i class="fas fa-link"></i> 
+                    <a href="https://tsai8698.github.io/game-HSR/%E7%B6%B2%E9%9A%9B%E7%B6%B2%E8%B7%AF.html" target="_blank">
+                        GINAの網際網路 / HSR 遊戲介紹
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+
+    <div id="finale" class="content-section">
+        <h3 class="content-header">終點線：後來の我們</h3>
+        <div class="ending-section">
+            <h3 class="ending-title">我們行不行 絕對沒問題</h3>
+
+            <div class="farewell-text">
+                
+                <h3>「這不是結束，這是下一篇章的開場白。」</h3>
+                <p>
+                    我們在高中階段最後一個月，認識了彼此，因為有相同目標，所以我們互相扶持，度過許多精彩瞬間，謝謝你們讓我找到依靠。雖然現在是終點，但我們知道，這只是下一段冒險的起點。勿忘初心，各自精彩。</p>
+                <p>我們在世界的各個角落，「未完待續...」</p>
+            </div>
+
+            <p class="signature">— 獻給柒壹畢聯的每一位，並致未來的自己。</p>
+            
+            <div class="to-be-continued">
+                【 The Finish Line: To Be Continued... 】
+            </div>
+        </div> 
+    </div>
+    
+    
+    <div class="social-link-footer">
+        <p>看看我們の日常：</p>
+        <a href="https://www.instagram.com/slvs_71st.graduate/" target="_blank" rel="noopener noreferrer">
+            <i class="fab fa-instagram"></i> 柒壹の秘密基地 (@slvs_71st.graduate)
+        </a>
+    </div>
+
+
+    <script>
+    // --- 1. 最常遲到排行榜 ---
+    const late_names = ["準恩", "雲煙", "李汶字", "7文", "其他"];
+    const late_counts = [30, 18, 24, 15, 8]; 
+
+    const data_late = [{
+        x: late_names,
+        y: late_counts,
+        type: "bar",
+        marker: {color: "rgb(202, 195, 187)"} 
+    }];
+
+    const layout_late = {
+        title: "🥇 柒壹畢聯成員遲到次數",
+        xaxis: {title: "同學姓名"},
+        yaxis: {title: "遲到次數 (次)"}
+    };
+
+    // --- 2. 柒壹畢聯最常在睡覺排行榜 ---
+    const sleep_names = ["騰騰", "新北", "迴紋針", "小蜜蜂", "其他"];
+    const sleep_hours = [150, 30, 80, 50, 40]; 
+
+    const data_sleep = [{
+        x: sleep_names,
+        y: sleep_hours,
+        type: "bar",
+        marker: {color: "rgb(183, 176, 166)"} 
+    }];
+
+    const layout_sleep = {
+        title: "🥇 柒壹畢聯之最常睡覺的人",
+        xaxis: {title: "同學姓名"},
+        yaxis: {title: "累積時數 (小時)"}
+    };
+
+    // --- 3. 柒壹畢聯吃飯最慢排行榜 ---
+    const eater_names = ["新北", "準恩", "雲煙", "紀小瀚", "其他"];
+    const eater_minutes = [60, 45, 35, 25, 20]; 
+
+    const data_slow_eater = [{
+        x: eater_names,
+        y: eater_minutes,
+        type: "bar",
+        marker: {color: "rgb(197, 184, 165)"} 
+    }];
+
+    const layout_slow_eater = {
+        title: "🥇 柒壹畢聯之吃飯最慢的人",
+        xaxis: {title: "同學姓名"},
+        yaxis: {title: "吃飯時間 "}
+    };
+
+    // --- 繪製圖表與響應式設定 ---
+    function drawPlots() {
+        Plotly.newPlot("plot_late", data_late, layout_late, {responsive: true});
+        Plotly.newPlot("plot_sleep", data_sleep, layout_sleep, {responsive: true});
+        Plotly.newPlot("plot_slow_eater", data_slow_eater, layout_slow_eater, {responsive: true});
+    }
+
+    // 首次載入時繪製圖表
+    drawPlots();
+
+    // 監聽視窗大小改變事件，重新繪製圖表以響應式調整
+    window.addEventListener('resize', function() {
+        Plotly.relayout('plot_late', {width: document.getElementById('plot_late').offsetWidth});
+        Plotly.relayout('plot_sleep', {width: document.getElementById('plot_sleep').offsetWidth});
+        Plotly.relayout('plot_slow_eater', {width: document.getElementById('plot_slow_eater').offsetWidth});
+    });
+
+    </script>
+
+</body>
+</html>
